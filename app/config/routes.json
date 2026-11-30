@@ -1,6 +1,34 @@
 [
   {
     "uri": "/",
-    "method": "GET"
+    "method": "GET",
+    "controller": "HomeController"
+  },
+  {
+    "uri":"/contact",
+    "method":"POST",
+    "controller":"ContactController"
+
+  },
+  {
+    "uri":"/contact",
+    "method":"GET",
+    "controller":"ListContactController"
+  },
+  {
+    "uri":"/contact/{id}",
+    "method":"GET",
+    "controller":"GetContactController"
+  },
+  {
+    "uri":"/contact/{id}",
+    "method":"PATCH",
+    "controller":"PatchContactController"
+  },
+  {
+    "uri":"/contact/{id}",
+    "method":"DELETE",
+    "controller":"DeleteContactController"
   }
+
 ]
