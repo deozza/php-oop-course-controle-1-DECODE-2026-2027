@@ -32,7 +32,7 @@ class Router
                 continue;
             }
             $methodFoundFlag = true;
-            if(array_key_exists('id', $params)) {
+            if (array_key_exists('id', $params)) {
                 $request->setId($params['id']);
             }
 
@@ -89,7 +89,7 @@ class Router
         $params = [];
         foreach ($routeParts as $index => $routePart) {
             if (str_starts_with($routePart, '{')) {
-                $params[trim($routePart, '{}')] = $requestParts[$index];
+                $params[trim($routePart, '{}')] = urldecode($requestParts[$index]);
                 continue;
             }
             if ($routePart !== $requestParts[$index]) {
