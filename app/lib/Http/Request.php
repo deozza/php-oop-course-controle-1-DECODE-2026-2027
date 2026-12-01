@@ -2,14 +2,15 @@
 
 namespace App\Http;
 
-class Request {
+class Request
+{
     private readonly string $uri;
     private readonly string $method;
     private readonly array $headers;
 
     public function __construct()
     {
-        $this->uri = $_SERVER['REQUEST_URI'];
+        $this->uri = urldecode($_SERVER['REQUEST_URI']);
         $this->method = $_SERVER['REQUEST_METHOD'];
         $this->headers = getallheaders();
     }
@@ -29,5 +30,3 @@ class Request {
         return $this->headers;
     }
 }
-
-?>
